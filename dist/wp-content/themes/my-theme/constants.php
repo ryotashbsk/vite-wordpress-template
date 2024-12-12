@@ -1,6 +1,8 @@
 <?php
 
-const COMPRESS_HTML = 0;
+const COMPRESS_HTML = 1;
+
+const MAINTENANCE_MODE = 1;
 
 const WP_CORE_AUTO_UPDATE = 1;
 

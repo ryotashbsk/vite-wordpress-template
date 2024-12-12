@@ -5,10 +5,8 @@ add_theme_support('title-tag');
 
 add_filter('pre_get_document_title', function ($title) {
     global $post;
-    $current_path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    $isEN = strpos($current_path, '/en/') === 0;
 
-    if ($isEN) {
+    if (isEN()) {
         // /en/のタイトルをsite_nameとして利用
         $en_page = get_page_by_path('en', OBJECT, 'page');
         $site_name = get_field('title', $en_page->ID) ?? get_bloginfo('name');
@@ -31,12 +29,10 @@ add_filter('pre_get_document_title', function ($title) {
 });
 
 
-
-add_action('wp_head', function () {
+function custom_head()
+{
     // base
     global $post, $wp;
-    $current_path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    $isEN = strpos($current_path, '/en/') === 0;
 
     // title
     $title = wp_get_document_title();
@@ -44,31 +40,30 @@ add_action('wp_head', function () {
     $title = str_replace(PHP_EOL, '', $title);
     $title = esc_html($title);
     $title = str_replace('(en)', '', $title);
-    
+  
     // description
     $description = get_field('description') ? get_field('description'): get_bloginfo('description');
-    
+  
     // canonical
     $canonical = (is_ssl() ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];
     echo sprintf('<link rel="canonical" href="%s">', esc_url($canonical)) . "\n";
 
     // site_name
-    if ($isEN) {
+    if (isEN()) {
         $en_page = get_page_by_path('en', OBJECT, 'page');
-        
+      
         $title = get_field('title', $en_page->ID) ?? get_bloginfo('name');
-        
+      
         // /en/の説明文をdescriptionとして利用
         $description = get_field('description', $en_page->ID) ? get_field('description', $en_page->ID): get_bloginfo('description');
-        
+      
         // /en/のタイトルをsite_nameとして利用
         $site_name = $title;
-        
+      
     } else {
         $site_name = get_bloginfo('name');
     }
-    
-    
+  
     // og
     if (is_single()) {
         $type = 'article';
@@ -76,7 +71,6 @@ add_action('wp_head', function () {
         $type = 'website';
     }
 
-  
     if (is_single() && get_the_post_thumbnail_url()) {
         $image = esc_url(get_the_post_thumbnail_url());
     } else {
@@ -107,7 +101,7 @@ add_action('wp_head', function () {
     ['<meta property="og:description" content="%s">', esc_attr($description)],
     ['<meta property="og:site_name" content="%s">', esc_attr($site_name)],
     ['<meta property="og:locale" content="%s">', 'ja_JP'],
-  ] as list($format, $value)) {
+] as list($format, $value)) {
         echo sprintf($format, $value) . "\n";
     }
 
@@ -138,31 +132,31 @@ add_action('wp_head', function () {
             '<link rel="preconnect" href="%s">',
             esc_url('https://fonts.googleapis.com')
         ) . "\n";
-    
+  
         echo sprintf(
             '<link rel="preconnect" href="%s" crossorigin>',
             esc_url('https://fonts.gstatic.com')
         ) . "\n";
-    
+  
         echo sprintf(
             '<link rel="stylesheet" href="%s">',
             esc_url(GOOGLE_FONTS)
         ) . "\n";
     }
-    
+  
     if (defined('TYPEKIT') && TYPEKIT) {
         echo sprintf(
             '<link rel="stylesheet" href="%s">',
             esc_url(TYPEKIT)
         ) . "\n";
     }
-  
+
     if (isset($manifest['src/scripts/main.js'])) {
         echo sprintf(
             '<link rel="stylesheet" href="%s">',
             esc_url(get_theme_file_uri() . '/assets/build/' . $manifest['src/scripts/main.js']['css'][0])
         ) . "\n";
-    
+  
         echo sprintf(
             '<script type="module" src="%s"></script>',
             esc_url(get_theme_file_uri() . '/assets/build/' . $manifest['src/scripts/main.js']['file'])
@@ -173,7 +167,8 @@ add_action('wp_head', function () {
             'http://localhost:5173/src/scripts/main.js'
         ) . "\n";
     }
-});
+}
+add_action('wp_head', 'custom_head');
 
 
 add_filter('document_title_parts', function ($title) {

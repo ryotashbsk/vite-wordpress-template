@@ -131,3 +131,20 @@ add_filter('wp_kses_allowed_html', function ($tags, $context) {
     ];
     return $tags;
 }, 10, 2);
+
+
+/**
+ * メンテナンスモード
+ */
+if (defined('MAINTENANCE_MODE') && MAINTENANCE_MODE && (!current_user_can('edit_themes') || !is_user_logged_in())) {
+    add_action('get_header', function () {
+        $maintenance_file = get_template_directory() . '/maintenance.php';
+        if (file_exists($maintenance_file)) {
+            include $maintenance_file;
+        } else {
+            wp_die('メンテナンス中です。しばらくお待ちください。');
+        }
+  
+        exit;
+    });
+}

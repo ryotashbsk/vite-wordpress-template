@@ -68,3 +68,14 @@ function svg($path)
 {
     include esc_url(get_theme_file_path() . '/assets/images/' . $path);
 }
+
+
+
+/**
+ * 言語判定
+ */
+function isEN()
+{
+    $current_path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    return strpos($current_path, '/en/') === 0;
+}
