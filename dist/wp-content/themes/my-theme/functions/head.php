@@ -1,8 +1,13 @@
 <?php
-
-// title
+/**
+ * タイトルタグのサポート
+ */
 add_theme_support('title-tag');
 
+
+/**
+ * タイトルタグの変更
+ */
 add_filter('pre_get_document_title', function ($title) {
     global $post;
 
@@ -12,7 +17,7 @@ add_filter('pre_get_document_title', function ($title) {
         $site_name = get_field('title', $en_page->ID) ?? get_bloginfo('name');
 
         if (is_singular('news-en')) {
-            return get_the_title() .  ' | ' .  'Works' . '｜' . $site_name;
+            return get_the_title() .  ' | ' .  'News' . '｜' . $site_name;
         } elseif (is_archive('news-en')) {
             return 'News' . '｜' . $site_name;
         } elseif (is_page()) {
@@ -28,6 +33,40 @@ add_filter('pre_get_document_title', function ($title) {
     return $title;
 });
 
+
+/**
+ * タイトルからキャッチコピーを削除
+ */
+add_filter('document_title_parts', function ($title) {
+    if (isset($title['tagline'])) {
+        unset($title['tagline']);
+    }
+    return str_replace(PHP_EOL, '', $title);
+});
+
+
+/**
+ * セパレーターの変更
+ */
+add_filter('document_title_separator', function () {
+    $title = '｜';
+    return $title;
+});
+
+
+/**
+ * ヘッド内のカスタマイズ
+ */
+function vite_manifest()
+{
+    $json = get_theme_file_path('/assets/build/.vite/manifest.json');
+    if (file_exists($json)) {
+        return json_decode(
+            file_get_contents($json),
+            true
+        );
+    }
+}
 
 function custom_head()
 {
@@ -169,37 +208,3 @@ function custom_head()
     }
 }
 add_action('wp_head', 'custom_head');
-
-
-add_filter('document_title_parts', function ($title) {
-    if (isset($title['tagline'])) {
-        unset($title['tagline']);
-    }
-    return str_replace(PHP_EOL, '', $title);
-});
-
-add_filter('document_title_separator', function () {
-    global $post;
-    
-    if ($post) {
-        $post_type = $post->post_type;
-
-        if (is_singular($post_type) && !is_page()) {
-            $title = '｜ ' . get_post_type_object($post_type)->label . ' ｜';
-        } else {
-            $title = '｜';
-        }
-        return $title;
-    }
-});
-
-function vite_manifest()
-{
-    $json = get_theme_file_path('/assets/build/.vite/manifest.json');
-    if (file_exists($json)) {
-        return json_decode(
-            file_get_contents($json),
-            true
-        );
-    }
-}
