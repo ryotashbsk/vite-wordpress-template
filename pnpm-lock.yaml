@@ -73,8 +73,8 @@ importers:
         specifier: 6.0.1
         version: 6.0.1
       sass:
-        specifier: ^1.82.0
-        version: 1.82.0
+        specifier: ^1.83.0
+        version: 1.83.0
       stylelint:
         specifier: 16.11.0
         version: 16.11.0
@@ -104,13 +104,13 @@ importers:
         version: 5.36.0
       vite:
         specifier: 6.0.2
-        version: 6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0)
+        version: 6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0)
       vite-plugin-live-reload:
         specifier: ^3.0.4
-        version: 3.0.4(vite@6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0))
+        version: 3.0.4(vite@6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0))
       vite-plugin-sass-glob-import:
         specifier: ^4.1.0
-        version: 4.1.0(vite@6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0))
+        version: 4.1.0(vite@6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0))
 
 packages:
 
@@ -2326,8 +2326,8 @@ packages:
     resolution: {integrity: sha512-CdASjNJPvRa7roO6Ra/gLYBTzYzzPyyBXxIMdGW3USQLyjWEls2RgW5UBTXaQVp+OrpeCK3bLem8smtmheoRuw==}
     engines: {node: '>= 0.4'}
 
-  sass@1.82.0:
-    resolution: {integrity: sha512-j4GMCTa8elGyN9A7x7bEglx0VgSpNUG4W4wNedQ33wSMdnkqQCT8HTwOaVSV4e6yQovcu/3Oc4coJP/l0xhL2Q==}
+  sass@1.83.0:
+    resolution: {integrity: sha512-qsSxlayzoOjdvXMVLkzF84DJFc2HZEL/rFyGIKbbilYtAvlCxyuzUeff9LawTn4btVnLKg75Z8MMr1lxU1lfGw==}
     engines: {node: '>=14.0.0'}
     hasBin: true
 
@@ -5079,7 +5079,7 @@ snapshots:
       es-errors: 1.3.0
       is-regex: 1.2.0
 
-  sass@1.82.0:
+  sass@1.83.0:
     dependencies:
       chokidar: 4.0.1
       immutable: 5.0.3
@@ -5534,20 +5534,20 @@ snapshots:
 
   uuid@3.4.0: {}
 
-  vite-plugin-live-reload@3.0.4(vite@6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0)):
+  vite-plugin-live-reload@3.0.4(vite@6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0)):
     dependencies:
       chokidar: 3.6.0
       picocolors: 1.1.1
-      vite: 6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0)
+      vite: 6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0)
 
-  vite-plugin-sass-glob-import@4.1.0(vite@6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0)):
+  vite-plugin-sass-glob-import@4.1.0(vite@6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0)):
     dependencies:
       ansi-colors: 4.1.3
       glob: 11.0.0
       minimatch: 10.0.1
-      vite: 6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0)
+      vite: 6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0)
 
-  vite@6.0.2(@types/node@22.10.1)(sass@1.82.0)(terser@5.36.0):
+  vite@6.0.2(@types/node@22.10.1)(sass@1.83.0)(terser@5.36.0):
     dependencies:
       esbuild: 0.24.0
       postcss: 8.4.49
@@ -5555,7 +5555,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 22.10.1
       fsevents: 2.3.3
-      sass: 1.82.0
+      sass: 1.83.0
       terser: 5.36.0
 
   which-boxed-primitive@1.1.0:
