@@ -4,8 +4,8 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "concurrently \"npm run task:clean\" \"npm run task:optimize-images:watch\" \"vite\"",
-    "build": "npm run task:optimize-images:no-watch && vite build",
+    "dev": "concurrently \"pnpm run task:clean\" \"pnpm run task:optimize-images:watch\" \"vite\"",
+    "build": "pnpm run task:optimize-images:no-watch && vite build",
     "preview": "vite preview",
     "lint:eslint": "eslint \"./src/**/*.js\" --fix",
     "lint:stylelint": "stylelint \"./src/**/*.scss\" --fix",

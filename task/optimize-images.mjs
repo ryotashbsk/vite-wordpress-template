@@ -8,8 +8,8 @@ import imageminGifsicle from 'imagemin-gifsicle';
 import imageminSvgo from 'imagemin-svgo';
 const constants = JSON.parse(await fs.readFile(path.resolve('constants.json')));
 
-const inputDir = `src/img`; // 入力フォルダ
-const outputDir = `${constants.outputPath}../img`; // 出力フォルダ
+const inputDir = `src/images`; // 入力フォルダ
+const outputDir = `${constants.outputPath}../images`; // 出力フォルダ
 
 // コマンドライン引数を取得
 const args = process.argv.slice(2);

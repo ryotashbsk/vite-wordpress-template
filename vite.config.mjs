@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import liveReload from 'vite-plugin-live-reload';
 import sassGlobImports from 'vite-plugin-sass-glob-import';
 import path from 'path';
-import config from './constants.json';
+import constants from './constants.json';
 const isDevelopment = process.env.NODE_ENV === 'development';
 
 export default defineConfig({
@@ -16,11 +16,11 @@ export default defineConfig({
 
   // サイトのルートパス
   // サブディレクトリで起動する際は'/sub-directly/'とする
-  base: config.pathPrefix,
+  base: constants.pathPrefix,
 
   build: {
     // ビルド先
-    outDir: `${config.outputPath}`,
+    outDir: `${constants.outputPath}`,
 
     assetsDir: `.`,
 
@@ -29,7 +29,7 @@ export default defineConfig({
 
     rollupOptions: {
       // エントリーポイント
-      input: config.entryPoint
+      input: constants.entryPoint
     },
 
     // Top-level awaitを使うためにビルドターゲットを変更
@@ -48,17 +48,7 @@ export default defineConfig({
 
   css: {
     // 開発モードでCSSのソースマップを生成
-    devSourcemap: true,
-
-    preprocessorOptions: {
-      scss: {
-        // TODO: Dart Sass 2.0.0までの暫定対応
-        silenceDeprecations: ['legacy-js-api'],
-
-        // dockerのlocalhostからbackground-imageを読み込むために、開発中はは絶対パスを渡す
-        additionalData: `$src: "${isDevelopment ? 'http://localhost:5173/src' : '/src'}";`
-      }
-    }
+    devSourcemap: true
   },
 
   // プラグイン
