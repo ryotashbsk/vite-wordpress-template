@@ -10,18 +10,23 @@ add_theme_support('title-tag');
  */
 add_filter('pre_get_document_title', function ($title) {
     global $post;
+    if (!$post) {
+        return $title;
+    }
 
     if (isEN()) {
         // /en/のタイトルをsite_nameとして利用
         $en_page = get_page_by_path('en', OBJECT, 'page');
         $site_name = get_field('title', $en_page->ID) ?? get_bloginfo('name');
 
-        if (is_singular('news-en')) {
+        if (is_page('en')) {
+            return $site_name;
+        } elseif (is_page()) {
+            return str_replace('(en)', '', get_the_title()) .  ' | ' .  $site_name;
+        } elseif (is_singular('news-en')) {
             return get_the_title() .  ' | ' .  'News' . '｜' . $site_name;
         } elseif (is_archive('news-en')) {
             return 'News' . '｜' . $site_name;
-        } elseif (is_page()) {
-            return str_replace('(en)', '', get_the_title()) .  ' | ' .  $site_name;
         }
     }
     
@@ -113,7 +118,7 @@ function custom_head()
     if (is_single() && get_the_post_thumbnail_url()) {
         $image = esc_url(get_the_post_thumbnail_url());
     } else {
-        $image = esc_url(get_theme_file_uri() . '/assets/img/ogp.png');
+        $image = esc_url(get_theme_file_uri() . '/assets/images/ogp.png');
     }
 
     if (is_home()) {
@@ -148,22 +153,22 @@ function custom_head()
     $manifest = vite_manifest();
     echo sprintf(
         '<link rel="icon" href="%s">',
-        esc_url(get_theme_file_uri() . '/assets/img/favicon/favicon.ico')
+        esc_url(get_theme_file_uri() . '/assets/images/favicon/favicon.ico')
     ) . "\n";
 
     echo sprintf(
         '<link rel="apple-touch-icon" href="%s" sizes="180x180">',
-        esc_url(get_theme_file_uri() . '/assets/img/favicon/apple-touch-icon.png')
+        esc_url(get_theme_file_uri() . '/assets/images/favicon/apple-touch-icon.png')
     ) . "\n";
 
     echo sprintf(
         '<link rel="apple-touch-icon" href="%s" sizes="32x32">',
-        esc_url(get_theme_file_uri() . '/assets/img/favicon/favicon-16x16.png')
+        esc_url(get_theme_file_uri() . '/assets/images/favicon/favicon-16x16.png')
     ) . "\n";
 
     echo sprintf(
         '<link rel="apple-touch-icon" href="%s" sizes="16x16">',
-        esc_url(get_theme_file_uri() . '/assets/img/favicon/favicon-32x32.png')
+        esc_url(get_theme_file_uri() . '/assets/images/favicon/favicon-32x32.png')
     ) . "\n";
 
     if (defined('GOOGLE_FONTS') && GOOGLE_FONTS) {

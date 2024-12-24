@@ -29,12 +29,12 @@ function is_parent_slug($parent_slug)
  */
 function data_route()
 {
-    $data_route = '';
     global $post;
     if (!$post) {
         return;
     }
     
+    $data_route = '';
     $page_template = get_page_template_slug($post->ID);
     
     if (is_front_page()) {
