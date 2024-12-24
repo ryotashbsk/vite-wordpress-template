@@ -158,7 +158,7 @@ function custom_head()
 
     echo sprintf(
         '<link rel="apple-touch-icon" href="%s" sizes="32x32">',
-        esc_url(get_theme_file_uri() . '/assets/img/favicon/favicon-16x16.pngg')
+        esc_url(get_theme_file_uri() . '/assets/img/favicon/favicon-16x16.png')
     ) . "\n";
 
     echo sprintf(

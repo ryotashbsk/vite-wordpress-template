@@ -31,6 +31,10 @@ function data_route()
 {
     $data_route = '';
     global $post;
+    if (!$post) {
+        return;
+    }
+    
     $page_template = get_page_template_slug($post->ID);
     
     if (is_front_page()) {
