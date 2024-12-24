@@ -63,7 +63,7 @@ Dockerがない場合は、[公式サイト](https://docs.docker.com/get-docker/
 
 画像の場合：  
 `background-image: url('#{$images}/XXX.png');`  
-出力：`/wp-content/themes/my-theme/assetes/images/`
+出力：`/wp-content/themes/my-theme/assets/images/`
 
 SVGアイコンの場合：  
 `background-image: url('/src/icon/XXX.svg');`  
